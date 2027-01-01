@@ -1,0 +1,8 @@
+# LEVEL 5: variable next to a host, remove the "#" before app_port
+[youtube_servers]
+192.168.122.40 # app_port=8005
+192.168.122.50
+
+# LEVEL 2: variables for the whole group
+# [youtube_servers:vars]
+# app_port=8002

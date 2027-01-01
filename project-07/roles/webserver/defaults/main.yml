@@ -1,0 +1,7 @@
+---
+# LEVEL 1: role defaults (lowest priority)
+app_name: myapp
+app_port: 8001
+app_env: dev
+app_log_level: info
+app_url: "http://{{ inventory_hostname }}:{{ app_port }}"
