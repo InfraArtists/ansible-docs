@@ -1,0 +1,66 @@
+---
+# LEVEL 12: set_fact
+# - name: Set the port while the playbook is running
+#   ansible.builtin.set_fact:
+#     app_port: 8012
+
+- name: Show the final value of each variable
+  ansible.builtin.debug:
+    msg:
+      - "app_name      = {{ app_name }}"
+      - "app_port      = {{ app_port }}"
+      - "app_env       = {{ app_env }}"
+      - "app_log_level = {{ app_log_level }}"
+      - "app_url       = {{ app_url }}"
+  # LEVEL 11: task vars
+  # vars:
+  #   app_port: 8011
+
+# LEVEL 13: command line (highest priority)
+# ansible-playbook plays/site.yml -e app_port=8013
+
+# ---------- TYPES OF VARIABLES (values are in vars/main.yml) ----------
+
+# TYPE 1: boolean, the task runs only when the value is true
+# - name: Show a message when debug is on
+#   ansible.builtin.debug:
+#     msg: "Debug is on"
+#   when: app_debug | bool
+
+# TYPE 2: list, one item by its index (starts at 0)
+# - name: Show the first package
+#   ansible.builtin.debug:
+#     msg: "First package is {{ app_packages[0] }}"
+
+# TYPE 2: list, every item with a loop
+# - name: Show all packages
+#   ansible.builtin.debug:
+#     msg: "Package: {{ item }}"
+#   loop: "{{ app_packages }}"
+
+# TYPE 3: dictionary, read a value with a dot or with brackets
+# - name: Show the database address
+#   ansible.builtin.debug:
+#     msg: "{{ app_database.host }}:{{ app_database['port'] }}"
+
+# TYPE 3: dictionary, every key and value with a loop
+# - name: Show all database settings
+#   ansible.builtin.debug:
+#     msg: "{{ item.key }} = {{ item.value }}"
+#   loop: "{{ app_database | dict2items }}"
+
+# TYPE 4: list of dictionaries, one value of one item
+# - name: Show the first user
+#   ansible.builtin.debug:
+#     msg: "First user is {{ app_users[0].name }}"
+
+# TYPE 4: list of dictionaries, every item with a loop
+# - name: Show all users
+#   ansible.builtin.debug:
+#     msg: "{{ item.name }} uses {{ item.shell }}"
+#   loop: "{{ app_users }}"
+
+# TYPE 5: nested dictionary
+# - name: Show the Ubuntu jammy version and packages
+#   ansible.builtin.debug:
+#     msg: "Version {{ os_dist.ubuntu.jammy.version }}, packages: {{ os_dist.ubuntu.jammy.packages | join(', ') }}"

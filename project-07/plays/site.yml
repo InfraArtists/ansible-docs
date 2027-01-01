@@ -1,0 +1,24 @@
+---
+- name: Show variable precedence
+  hosts: youtube_servers
+  gather_facts: false # we only print variables, so no connection is needed
+
+  # LEVEL 7: playbook vars
+  # vars:
+  #   app_port: 8007
+  #   app_name: youtube-app
+
+  # LEVEL 8: ask the user (press Enter to accept the default)
+  # vars_prompt:
+  #   - name: app_port
+  #     prompt: Which port?
+  #     default: "8008"
+  #     private: false
+
+  # LEVEL 9: the variables are inside these files, the last file wins
+  vars_files:
+    - ../vars/common.yml
+    - ../vars/prod.yml
+
+  roles:
+    - webserver

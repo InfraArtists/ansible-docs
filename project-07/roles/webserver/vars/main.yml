@@ -1,0 +1,41 @@
+---
+# LEVEL 10: role vars
+# app_port: 8010
+
+# ---------- TYPES OF VARIABLES ----------
+
+# TYPE 1: boolean
+app_debug: false
+
+# TYPE 2: list
+app_packages:
+  - curl
+  - tree
+  - htop
+
+# TYPE 3: dictionary
+app_database:
+  host: localhost
+  port: 5432
+  name: mydb
+
+# TYPE 4: list of dictionaries
+app_users:
+  - name: alice
+    shell: /bin/bash
+  - name: bob
+    shell: /bin/sh
+
+# TYPE 5: nested dictionary
+os_dist:
+  ubuntu:
+    jammy:
+      version: "22.04"
+      packages:
+        - curl
+        - tree
+    noble:
+      version: "24.04"
+      packages:
+        - curl
+        - btop
